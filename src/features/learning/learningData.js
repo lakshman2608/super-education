@@ -13,9 +13,7 @@ export const subjects = [
   { name: "Biology", icon: "leaf", tone: "green" },
 ];
 
-export const chapters = [
-  "Chapter 1 Title",
-  "Chapter 2 Title",
-  "Chapter 3 Title",
-  "Chapter 4 Title",
-];
+export const chapters = Array.from(
+  { length: 10 },
+  (_, index) => `Chapter ${index + 1} Title`,
+);

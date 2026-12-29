@@ -5,6 +5,7 @@ import "./learning.css";
 const iconPaths = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   back: <path d="m15 18-6-6 6-6M9 12h11" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
   home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></>,
   flask: <><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" /><path d="M8 15h8" /></>,
   calculator: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2" /></>,
@@ -360,12 +361,12 @@ export default function LearningApp({ onExit }) {
           <AdCard kind="brightlearn" />
           <div className="class-select-wrap">
             <button
-              className="class-select"
+              className={`class-select${isClassPickerOpen ? " is-open" : ""}`}
               type="button"
               aria-expanded={isClassPickerOpen}
               onClick={() => setIsClassPickerOpen((open) => !open)}
             >
-              Class {selectedClass}<span aria-hidden="true">⌄</span>
+              Class {selectedClass}<Icon name="chevronDown" size={16} />
             </button>
             {isClassPickerOpen && (
               <ClassPicker

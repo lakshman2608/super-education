@@ -390,7 +390,8 @@
   font-weight: 700;
 }
 
-.class-select span { font-size: 16px; }
+.class-select svg { flex: 0 0 auto; transition: transform 160ms ease; }
+.class-select.is-open svg { transform: rotate(180deg); }
 .class-picker {
   position: absolute;
   z-index: 4;
@@ -436,7 +437,17 @@
 .chapter-screen { gap: 14px; }
 .chapter-heading { display: flex; align-items: center; gap: 10px; }
 .chapter-heading h2 { margin: 0; font-size: 19px; }
-.chapter-list { display: flex; flex-direction: column; gap: 8px; }
+.chapter-list {
+  display: flex;
+  max-height: 48vh;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.chapter-list::-webkit-scrollbar { display: none; }
 .chapter-card {
   display: flex;
   min-height: 57px;
