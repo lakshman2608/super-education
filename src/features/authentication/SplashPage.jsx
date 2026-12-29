@@ -1,28 +1,19 @@
-export default function SplashPage() {
+export default function SplashPage({ onContinue }) {
   return (
-    <main className="splash-screen">
-      <div className="blue-curve" aria-hidden="true" />
-
-      <header className="splash-brand">
-        <div className="logo-card">
-          <img
-            className="brand-logo"
-            src={`${import.meta.env.BASE_URL}logo.png`}
-            alt="Super Education — Animated Video Lessons"
-          />
+    <main className="welcome-screen">
+      <div className="welcome-visual" aria-hidden="true">
+        <div className="mascot-card">
+          <img src={`${import.meta.env.BASE_URL}mascot.png`} alt="" />
+          <span>Mascot icon</span>
         </div>
-        <p className="brand-tagline">Learn smarter. Grow further.</p>
-      </header>
+      </div>
 
-      <img className="mascot" src={`${import.meta.env.BASE_URL}mascot.png`} alt="" />
-
-      <section className="splash-content" aria-labelledby="welcome-heading">
-        <h1 id="welcome-heading">
-          <span>Your learning journey</span>{" "}
-          <br />
-          <span>starts here.</span>
-        </h1>
-        <button className="google-button" type="button">
+      <section className="welcome-panel" aria-labelledby="welcome-heading">
+        <div className="welcome-brand">
+          <h1 id="welcome-heading">Super Education</h1>
+          <p>Animation based learning</p>
+        </div>
+        <button className="google-button" type="button" onClick={onContinue}>
           <svg
             className="google-mark"
             viewBox="0 0 48 48"
@@ -46,20 +37,10 @@ export default function SplashPage() {
               d="M12.9 27.7c-.4-1.2-.7-2.4-.7-3.7s.2-2.5.7-3.7l-6.6-4.8C4.8 18 4 20.9 4 24s.8 6 2.3 8.5l6.6-4.8z"
             />
           </svg>
-          <span>Continue with Google</span>
+          <span>Sign in with Google</span>
         </button>
-        <p className="legal-copy">
-          By continuing, you agree to our Terms and Privacy Policy.
-        </p>
+        <p className="welcome-tagline">Learn · Explore · Excel</p>
       </section>
-
-      <footer className="splash-footer">
-        <span>EXPLORE</span>
-        <span className="footer-dot" aria-hidden="true">•</span>
-        <span>LEARN</span>
-        <span className="footer-dot" aria-hidden="true">•</span>
-        <span>EXCEL</span>
-      </footer>
     </main>
   );
 }
