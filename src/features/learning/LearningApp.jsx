@@ -13,7 +13,6 @@ const iconPaths = {
   leaf: <><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-6 8-16Z" /><path d="M4 21c3-5 7-8 12-11" /></>,
   more: <><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>,
   play: <path d="m9 6 10 6-10 6V6Z" />,
-  pause: <><path d="M8 6v12M16 6v12" /></>,
   book: <><path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z" /><path d="M20 4h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z" /></>,
   quiz: <><circle cx="12" cy="12" r="9" /><path d="M9.8 9a2.3 2.3 0 1 1 4.2 1.3c-.9 1.2-2 1.2-2 3M12 17h.01" /></>,
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
@@ -128,6 +127,41 @@ function Header({ title, onMenu, onBack, backLabel }) {
   );
 }
 
+function getYouTubeVideoId(value) {
+  const video = typeof value === "string" ? value.trim() : "";
+  if (/^[A-Za-z0-9_-]{11}$/.test(video)) return video;
+  const match = video.match(
+    /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/i,
+  );
+  return match ? match[1] : "";
+}
+
+function YouTubePlayer({ video, title }) {
+  const videoId = getYouTubeVideoId(video);
+  const isConfigured = videoId.length > 0;
+
+  return (
+    <div className={`video-player${isConfigured ? "" : " video-player--unavailable"}`}>
+      {isConfigured ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+          title={`${title} video`}
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          loading="lazy"
+        />
+      ) : (
+        <div className="video-unavailable-message" role="status">
+          <span className="video-unavailable-icon"><Icon name="info" /></span>
+          <strong>Video not linked yet</strong>
+          <p>Add this lesson’s YouTube URL or 11-character video ID in the learning content to enable playback.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ClassPicker({ selectedClass, onSelect, onClose }) {
   return (
     <div className="class-picker" role="dialog" aria-label="Choose your class">
@@ -141,6 +175,7 @@ function ClassPicker({ selectedClass, onSelect, onClose }) {
             className={`class-card${selectedClass === number ? " is-selected" : ""}`}
             type="button"
             key={number}
+            aria-pressed={selectedClass === number}
             onClick={() => onSelect(number)}
           >
             <strong>Class {number}</strong>
@@ -243,7 +278,7 @@ function DesktopAdRail() {
       </div>
       <AdCard kind="brightlearn" format="rail" />
       <AdCard kind="skillspring" format="rail" />
-      <p className="ad-rail-footnote">Illustrative ad layouts. No ads are served or tracked.</p>
+      <p className="ad-rail-footnote">Sample layouts only. Connect Google AdSense with a publisher ID to serve ads.</p>
     </aside>
   );
 }
@@ -283,7 +318,6 @@ export default function LearningApp({ onExit }) {
   const [selectedChapter, setSelectedChapter] = useState(chapters[0]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isClassPickerOpen, setIsClassPickerOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [lessonTab, setLessonTab] = useState("overview");
   const [dialogSection, setDialogSection] = useState(null);
 
@@ -331,13 +365,14 @@ export default function LearningApp({ onExit }) {
       {screen === "classes" && (
         <div className="learning-shell class-screen">
           <Header title="Select Class" onBack={onExit} backLabel="Welcome" />
-          <p className="screen-description">Choose your class to get started</p>
+          <p className="screen-description">Free lessons for classes 6–10. Choose your class to get started.</p>
           <div className="class-grid">
             {classes.map(({ number, grade }) => (
               <button
                 className={`class-card${selectedClass === number ? " is-selected" : ""}`}
                 type="button"
                 key={number}
+                aria-pressed={selectedClass === number}
                 onClick={() => {
                   setSelectedClass(number);
                   openSubjects();
@@ -411,11 +446,11 @@ export default function LearningApp({ onExit }) {
               <button
                 className={`chapter-card${index === 0 ? " is-current" : ""}`}
                 type="button"
-                key={chapter}
+                key={chapter.id}
                 onClick={() => openLesson(chapter)}
               >
                 <span className="chapter-thumbnail">Pic</span>
-                <strong>{chapter}</strong>
+                <strong>{chapter.title}</strong>
                 <span className="chapter-chevron" aria-hidden="true">›</span>
               </button>
             ))}
@@ -435,17 +470,8 @@ export default function LearningApp({ onExit }) {
       {screen === "lesson" && (
         <div className="learning-shell lesson-screen">
           <Header title="Video lesson" onBack={() => setScreen("chapters")} backLabel="Back to chapters" />
-          <button
-            className={`video-player${isPlaying ? " is-playing" : ""}`}
-            type="button"
-            onClick={() => setIsPlaying((playing) => !playing)}
-            aria-label={isPlaying ? "Pause lesson preview" : "Play lesson preview"}
-          >
-            <span className="video-play"><Icon name={isPlaying ? "pause" : "play"} size={27} /></span>
-            <strong>{isPlaying ? "Playing lesson preview" : "Video Player"}</strong>
-            <span className="video-controls"><span />{isPlaying ? "Ⅱ" : "▶"} &nbsp;00:00 / 8:45</span>
-          </button>
-          <h2 className="lesson-title">{selectedChapter}</h2>
+          <YouTubePlayer video={selectedChapter.youtubeVideo} title={selectedChapter.title} />
+          <h2 className="lesson-title">{selectedChapter.title}</h2>
           <p className="lesson-subtitle">Class {selectedClass}: {selectedSubject}</p>
           <div className="lesson-tabs" role="tablist" aria-label="Lesson content">
             <button

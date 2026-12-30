@@ -2,13 +2,12 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto minmax(210px, 1fr) auto auto;
-  gap: 12px;
+  grid-template-rows: auto minmax(180px, 1fr) auto auto;
+  gap: 16px;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
-  padding: clamp(24px, 5vh, 48px) 24px 24px;
-  background: #fbfcff;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  background: #f7f9fd;
   text-align: center;
 }
 
@@ -20,99 +19,95 @@
   top: 0;
   right: 0;
   left: 0;
-  height: 45%;
-  background: linear-gradient(150deg, #e1edff, #f1f6ff);
-  border-radius: 0 0 50% 50% / 0 0 9% 9%;
+  height: 49%;
+  background: linear-gradient(145deg, #e5efff, #f2f6ff 78%);
+  border-radius: 0 0 42% 42% / 0 0 8% 8%;
   content: "";
 }
 
 .welcome-brand {
   grid-row: 1;
   align-self: start;
-  padding-top: 2vh;
+  padding-top: 1vh;
+}
+
+.welcome-brand-name {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #315ed0;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .04em;
 }
 
 .welcome-brand h1 {
-  max-width: 340px;
+  max-width: 390px;
   margin: 0 auto;
-  color: #193b80;
-  font-size: clamp(32px, 8vw, 46px);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: 1.03;
+  color: #172d58;
+  font-size: clamp(34px, 8vw, 48px);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.06;
 }
 
 .welcome-brand p {
-  width: fit-content;
-  margin: 14px auto 0;
-  padding: 7px 14px;
-  border: 1px solid #a9c8fb;
-  border-radius: 999px;
-  background: #e7f0ff;
-  color: #2b5dc6;
-  font-size: 13px;
-  font-weight: 700;
+  max-width: 340px;
+  margin: 13px auto 0;
+  color: #64728a;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .mascot-card {
   grid-row: 2;
-  display: flex;
-  width: min(42vw, 190px);
+  display: grid;
+  width: min(52vw, 230px);
   min-width: 140px;
   aspect-ratio: 1;
   align-self: center;
   justify-self: center;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid #edf1f8;
-  border-radius: 27px;
-  background: white;
-  box-shadow: 0 14px 36px rgb(34 65 119 / 12%);
+  place-items: center;
+  border: 1px solid #e6ecf6;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 42%, #fff 0 54%, #f5f8fe 55%);
+  box-shadow: 0 22px 50px rgb(34 65 119 / 12%);
 }
 
 .mascot-card img {
-  width: 73%;
-  height: 73%;
+  width: 78%;
+  height: 78%;
   object-fit: contain;
 }
 
-.mascot-card span {
-  color: #69758b;
-  font-size: 11px;
-}
-
-.google-button {
+.welcome-cta {
   grid-row: 3;
   display: flex;
   width: min(100%, 430px);
-  min-height: 54px;
+  min-height: 56px;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 9px;
   justify-self: center;
   padding: 12px 20px;
-  border: 1px solid #d5dbe5;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 3px 8px rgb(24 43 75 / 7%);
-  color: #172033;
+  border: 1px solid #2853c7;
+  border-radius: 16px;
+  background: #315ed0;
+  box-shadow: 0 8px 18px rgb(49 94 208 / 22%);
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.google-button:hover { background: #f8faff; }
-.google-mark { width: 21px; height: 21px; flex: 0 0 21px; }
+.welcome-cta:hover { background: #264fbf; box-shadow: 0 10px 24px rgb(49 94 208 / 28%); transform: translateY(-1px); }
 
 .welcome-tagline {
   grid-row: 4;
   align-self: start;
   margin: 0;
-  color: #4e5b70;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .025em;
+  color: #68758a;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .learning-app {
@@ -120,6 +115,7 @@
   min-height: 100svh;
   padding: 0;
   background: #f4f6fb;
+  overflow-x: clip;
 }
 
 .desktop-sidebar, .desktop-ad-rail { display: none; }
@@ -520,45 +516,41 @@
 
 .video-player {
   position: relative;
-  display: flex;
-  min-height: clamp(180px, 54vw, 260px);
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  width: 100%;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
   border: 0;
   border-radius: 16px;
   background: radial-gradient(ellipse at 50% 60%, #263b67, #101828 77%);
   color: white;
 }
 
-.video-play {
+.video-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-player--unavailable {
   display: grid;
-  width: 54px;
-  height: 54px;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at 50% 55%, #263b67, #101828 77%);
+}
+.video-unavailable-message {
+  display: flex;
+  max-width: 340px;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+}
+.video-unavailable-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
   place-items: center;
   border-radius: 50%;
-  background: #2b5de5;
-  box-shadow: 0 7px 20px rgb(20 62 180 / 45%);
+  background: rgb(255 255 255 / 14%);
+  color: #dce7ff;
 }
-
-.video-player strong { font-size: 14px; }
-.video-controls {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding-top: 9px;
-  border-top: 3px solid rgb(255 255 255 / 40%);
-  font-size: 11px;
-  text-align: left;
-}
-
-.video-controls > span { position: absolute; top: -3px; left: 0; width: 24%; height: 3px; background: #4383ff; }
+.video-unavailable-message strong { font-size: 14px; }
+.video-unavailable-message p { margin: 0; color: #d4dced; font-size: 12px; line-height: 1.45; }
 .lesson-title { margin: 0; font-size: 17px; }
 .lesson-subtitle { margin: -7px 0 0; color: #627086; font-size: 13px; font-weight: 550; }
 .lesson-tabs { display: grid; min-height: 100px; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #dce1e8; border-radius: 14px; }
@@ -620,6 +612,8 @@
 
 @media (max-width: 360px) {
   .welcome-screen { padding-inline: 18px; }
+  .welcome-brand h1 { font-size: clamp(32px, 9vw, 38px); }
+  .welcome-tagline { max-width: 250px; justify-self: center; }
   .learning-shell { padding-inline: 16px; }
   .ad-card--banner { min-height: 108px; }
   .bottom-navigation { margin-right: -16px; margin-left: -16px; }
@@ -671,7 +665,6 @@
   .chapter-screen > .ad-card--banner { min-height: 120px; }
   .bottom-navigation { justify-content: flex-start; gap: 36px; margin-right: -64px; margin-left: -64px; padding-inline: 64px; }
   .lesson-screen { max-width: 780px; }
-  .video-player { min-height: min(44vw, 360px); }
   .lesson-tabs { min-height: 120px; }
   .lesson-screen > .ad-card--banner { min-height: 120px; }
   .navigation-drawer { width: 320px; border-radius: 22px; margin: 16px; height: calc(100% - 32px); }
@@ -715,15 +708,14 @@
   }
 
   .welcome-brand { padding-top: 0; }
-  .welcome-brand h1 { max-width: 420px; font-size: clamp(42px, 5vw, 58px); }
-  .welcome-brand p { margin-top: 18px; font-size: 14px; }
-  .google-button { width: min(100%, 360px); margin-top: 30px; }
+  .welcome-brand-name { margin-bottom: 16px; }
+  .welcome-brand h1 { max-width: 460px; font-size: clamp(44px, 5vw, 62px); }
+  .welcome-brand p { margin-top: 18px; font-size: 16px; }
+  .welcome-cta { width: min(100%, 360px); margin-top: 30px; }
   .welcome-tagline { margin-top: 13px; }
 }
 
 @media (min-width: 1100px) {
-  html, body, #root { height: 100%; overflow: hidden; }
-
   .learning-app {
     display: grid;
     height: 100svh;
@@ -793,7 +785,7 @@
     flex-direction: column;
     grid-area: ads;
     gap: 14px;
-    overflow: hidden;
+    overflow-y: auto;
     padding: 28px 18px 20px;
     border-left: 1px solid #e6eaf1;
     background: #fff;
@@ -812,7 +804,9 @@
     grid-area: main;
     margin: 0;
     padding: 0 clamp(24px, 3vw, 48px) 36px;
-    overflow: hidden;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     border: 0;
     border-radius: 0;
     background: #f4f6fb;
@@ -836,11 +830,7 @@
   .bottom-navigation { display: none; }
   .desktop-ad-rail .ad-card--rail + .ad-card--rail { margin-top: 4px; }
   .lesson-screen { gap: 12px; padding-bottom: 12px; }
-  .lesson-screen .video-player {
-    height: clamp(170px, 33vh, 300px);
-    min-height: clamp(170px, 33vh, 300px);
-    flex: 0 0 auto;
-  }
+  .lesson-screen .video-player { flex: 0 0 auto; }
   .lesson-screen .lesson-tabs { min-height: 96px; }
   .quiz-card { padding: 10px; }
   .quiz-card p { margin: 6px 0; font-size: 12px; line-height: 1.3; }
@@ -858,10 +848,6 @@
   .subject-card { min-height: 94px; }
   .chapter-card { min-height: 64px; }
   .lesson-screen { gap: 9px; padding-bottom: 12px; }
-  .lesson-screen .video-player {
-    height: clamp(150px, 30vh, 220px);
-    min-height: clamp(150px, 30vh, 220px);
-  }
   .lesson-screen .lesson-tabs { min-height: 82px; }
   .desktop-sidebar { padding-top: 20px; padding-bottom: 16px; }
   .desktop-ad-rail { gap: 9px; padding-top: 16px; padding-bottom: 14px; }
@@ -870,21 +856,10 @@
   .ad-card--rail .ad-art { height: 100px; min-height: 100px; flex-basis: 100px; }
 }
 
-@media (min-width: 1100px) and (max-height: 820px) {
-  .lesson-screen .video-player {
-    height: clamp(160px, 28vh, 215px);
-    min-height: clamp(160px, 28vh, 215px);
-  }
-}
-
 @media (min-width: 1100px) and (max-height: 680px) {
   .chapter-screen { gap: 8px; }
   .lesson-screen { gap: 6px; padding-bottom: 8px; }
   .lesson-screen .app-header { min-height: 56px; }
-  .lesson-screen .video-player {
-    height: clamp(125px, 22vh, 150px);
-    min-height: clamp(125px, 22vh, 150px);
-  }
   .lesson-screen .lesson-tabs { min-height: 68px; }
   .lesson-screen > .ad-card--banner .ad-art { min-height: 52px; }
 }
@@ -918,39 +893,8 @@
   .ad-card--banner .ad-headline { font-size: 11px; }
   .ad-card--banner .ad-cta { min-height: 22px; padding: 3px 7px; }
   .lesson-screen { gap: 8px; }
-  .lesson-screen .video-player {
-    height: clamp(130px, 30vh, 180px);
-    min-height: clamp(130px, 30vh, 180px);
-  }
   .lesson-screen .lesson-tabs { min-height: 82px; }
   .lesson-copy { font-size: 12px; line-height: 1.4; }
-}
-
-@media (max-width: 759px) and (max-height: 620px) {
-  html, body, #root { height: 100%; overflow: hidden; }
-  .learning-app { height: 100svh; min-height: 0; overflow: hidden; }
-  .learning-shell { height: 100%; min-height: 0; gap: 10px; padding: 12px 16px; overflow: hidden; }
-  .app-header { min-height: 38px; }
-  .class-screen .class-card { min-height: 54px; }
-  .class-screen .class-card:last-child { min-height: 44px; }
-  .subject-grid { gap: 6px; }
-  .subject-card { min-height: 66px; }
-  .chapter-screen { gap: 8px; }
-  .chapter-screen > .bottom-navigation { margin-bottom: -12px; }
-  .chapter-card { min-height: 44px; padding: 5px 7px; }
-  .chapter-thumbnail { width: 32px; height: 32px; }
-  .chapter-screen > .ad-card--banner:last-of-type,
-  .learning-shell > .ad-card--banner:last-child { display: none; }
-  .ad-card--banner { min-height: 92px; gap: 3px 7px; padding: 6px; }
-  .ad-card--banner .ad-art { width: 38px; height: 38px; min-height: 38px; }
-  .ad-card--banner .ad-cta { min-height: 20px; padding: 2px 6px; font-size: 9px; }
-  .lesson-screen { gap: 6px; }
-  .lesson-screen .video-player {
-    height: clamp(110px, 22vh, 128px);
-    min-height: clamp(110px, 22vh, 128px);
-  }
-  .lesson-screen .lesson-tabs { min-height: 70px; }
-  .bottom-navigation { margin-bottom: -12px; padding-top: 5px; padding-bottom: max(5px, env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,7 +13,8 @@ export const subjects = [
   { name: "Biology", icon: "leaf", tone: "green" },
 ];
 
-export const chapters = Array.from(
-  { length: 10 },
-  (_, index) => `Chapter ${index + 1} Title`,
-);
+export const chapters = Array.from({ length: 10 }, (_, index) => ({
+  id: `chapter-${index + 1}`,
+  title: `Chapter ${index + 1} Title`,
+  youtubeVideo: index === 0 ? "https://youtu.be/v80w3htJNyQ?si=S3yBocYLAV_XgRxB" : "",
+}));
